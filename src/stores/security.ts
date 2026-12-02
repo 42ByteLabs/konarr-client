@@ -78,7 +78,8 @@ export const useSecurityStore = defineStore("security", {
           .then((response) => {
             const data = handleApiResponse(response.data);
             if (data) {
-              this.securityAlerts.data = data.data;
+              this.securityAlerts = data;
+              this.page = page;
             }
           })
           .catch((error) => {
