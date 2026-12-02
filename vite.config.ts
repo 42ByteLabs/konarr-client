@@ -1,11 +1,9 @@
 import { fileURLToPath, URL } from "node:url";
 
-import { defineConfig } from "vite";
+import { configDefaults, defineConfig } from "vite-plus";
 import vue from "@vitejs/plugin-vue";
 
-// https://vitejs.dev/config/
-// Export a base config object for consumers that need a plain config (e.g. Vitest).
-export const viteBaseConfig = {
+const viteBaseConfig = {
   plugins: [vue()],
   resolve: {
     alias: {
@@ -22,6 +20,26 @@ export default defineConfig(({ mode }) => {
     mode === "development" ? "http://localhost:8000/api" : "/api";
 
   return {
+    fmt: {
+      printWidth: 80,
+      sortImports: false,
+      sortPackageJson: false,
+    },
+    lint: {
+      jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
+      rules: { "vite-plus/prefer-vite-plus-imports": "error" },
+      options: {
+        typeAware: true,
+        // Keep vue-tsc as the type checker for SFCs and recursive Pinia stores.
+        // The bundled native checker reports TS5088 for these store types.
+        typeCheck: false,
+      },
+    },
+    test: {
+      environment: "jsdom",
+      exclude: [...configDefaults.exclude, "e2e/**"],
+      root: fileURLToPath(new URL("./", import.meta.url)),
+    },
     ...viteBaseConfig,
     // Provide a build-time default for import.meta.env.VITE_SERVER_BASE_URL so the
     // app has a sensible value even if no .env file is present.

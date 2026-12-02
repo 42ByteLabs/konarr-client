@@ -2,19 +2,23 @@
     "name": "konarr-client",
     "version": "0.5.0",
     "type": "module",
+    "packageManager": "pnpm@12.23.0",
     "engines": {
         "node": "26.x"
     },
     "scripts": {
-        "dev": "vite --cors --config vite.config.ts",
-        "build": "vite build",
-        "preview": "vite preview",
-        "test:unit": "vitest",
-        "build-only": "vite build",
-        "test": "echo 'Running tests...'",
+        "dev": "vp dev --cors --config vite.config.ts",
+        "build": "vp build",
+        "preview": "vp preview",
+        "test:unit": "vp test",
+        "build-only": "vp build",
+        "test": "vp test",
+        "check": "vp check --no-fmt && pnpm run type-check && pnpm run lint:vue",
         "type-check": "vue-tsc --build --force",
-        "lint": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs,.ts,.tsx,.cts,.mts --fix --ignore-path .gitignore",
-        "format": "prettier --write src/"
+        "lint": "vp lint && pnpm run lint:vue",
+        "lint:vue": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs,.ts,.tsx,.cts,.mts --ignore-path .gitignore",
+        "format": "vp fmt src/",
+        "format:check": "vp fmt --check src/"
     },
     "dependencies": {
         "@headlessui/vue": "^1.7.23",
@@ -30,18 +34,14 @@
         "vue": "^3.5.46",
         "vue-router": "^4.6.5"
     },
-    "overrides": {
-        "minimatch@>=7 <11.0.9": "11.0.9",
-        "glob@>=9 <14.0.6": "14.0.6"
-    },
     "devDependencies": {
         "@rushstack/eslint-patch": "^1.16.1",
         "@tsconfig/node20": "^20.1.11",
         "@types/jsdom": "^21.1.7",
         "@types/markdown-it": "^14.2.0",
-        "@types/node": "^20.19.43",
+        "@types/node": "^26.6.11",
         "@typescript-eslint/parser": "^7.18.0",
-        "@vitejs/plugin-vue": "^5.2.4",
+        "@vitejs/plugin-vue": "^6.0.11",
         "@vue/eslint-config-prettier": "^9.0.0",
         "@vue/eslint-config-typescript": "^13.0.0",
         "@vue/test-utils": "^2.6.0",
@@ -54,10 +54,10 @@
         "postcss": "^8.5.34",
         "prettier": "^3.10.1",
         "tailwindcss": "^3.4.19",
-        "typescript": "~5.4.5",
-        "vite": "^6.4.6",
-        "vitest": "^4.1.12",
+        "typescript": "~5.9.3",
+        "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
+        "vite-plus": "1.8.0",
         "vue-eslint-parser": "^10.4.2",
-        "vue-tsc": "^2.2.12"
+        "vue-tsc": "^3.3.14"
     }
 }

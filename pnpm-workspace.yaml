@@ -1,0 +1,7 @@
+minimumReleaseAge: 2880
+
+overrides:
+  "minimatch@>=7 <11.0.9": 11.0.9
+  "glob@>=9 <14.0.6": 14.0.6
+  "vite@*": npm:@voidzero-dev/vite-plus-core@8.3.8001
+  "vitest@*": 5.1.1
